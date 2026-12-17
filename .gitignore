@@ -1,0 +1,7 @@
+*.tar.xz
+*.tar.gz
+*.zip
+*.exe
+*.dll
+target/
+.cargo/config.toml

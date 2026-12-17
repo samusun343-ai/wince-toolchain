@@ -1,0 +1,14 @@
+[package]
+name = "gui-window"
+version = "0.1.0"
+edition = "2021"
+
+# Path/features are rewritten by wince-kit-integrate --project
+# (it prints the exact line); the placeholder below is replaced
+# during local verification. The bindings are generated locally
+# from your own SDK and are not part of the toolchain bundle.
+[dependencies]
+wince-kit = { path = "/path/to/wince-kit-local/bindings", features = ["coredll"] }
+
+[profile.release]
+panic = "unwind"

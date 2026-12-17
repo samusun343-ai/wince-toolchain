@@ -1,0 +1,12 @@
+bundle: wince-toolchain-1.100.1-dev-x86_64-unknown-linux-gnu
+rustc: rustc 1.100.1-dev;binary: rustc;commit-hash: unknown;commit-date: unknown;host: x86_64-unknown-linux-gnu;release: 1.100.1-dev;LLVM version: 23.1.7;
+cargo: cargo 1.100.1-dev (3acc79c0c 2026-11-05)
+clang: clang version 23.1.7 (https://github.com/samusun343-ai/llvm-project f62ae7f2b7117280f142d1bd71ab82fe58c65ced)
+lld: LLD 23.1.7 (https://github.com/samusun343-ai/llvm-project f62ae7f2b7117280f142d1bd71ab82fe58c65ced) (compatible with GNU linkers)
+w32api: samusun343-ai/w32api fork (branch wip), checkout HEAD 296f006d716da46e78b2235d33e46aab3e72d2e5, tree db9b5e6d26c9f18027c7ac8d54e130b8b0ed316a
+w32api-content: headers=256 def=59 import-libs=69 (sysroot/armv5te-unknown-wince/w32api)
+target: armv5te-unknown-wince (std included), sysroots: armv5te-unknown-wince + armv5te-unknown-wince-msvc
+host: x86_64-unknown-linux-gnu
+input-bundle: rust/packaging/work/dist/wince-rust-toolchain-1.100.1-dev-x86_64-unknown-linux-gnu.tar.xz
+input-bundle-sha256: 1168d253647e771a08ace474ca19927d2d9693f85b4f25413917c47921a5c61d
+packed: 2026-12-17T23:18:22Z
