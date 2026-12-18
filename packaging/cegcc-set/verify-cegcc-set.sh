@@ -77,6 +77,22 @@ if [ -n "${EXPECT_LLVM_SHA:-}" ]; then
   check "clang built from $EXPECT_LLVM_SHA" sh -c \
     "clang --version | head -1 | grep -q '$EXPECT_LLVM_SHA'"
 fi
+# POSIX extension surface (os::wince/POSIX complete implementation):
+# headers that were absent before must exist and link.
+for h in sys/event.h mqueue.h aio.h; do
+  check "sysroot header $h" test -f "$WINCE_SYSROOT/include/$h"
+done
+cat > "$WORK/posix-probe.c" <<'EOF'
+#include <sys/event.h>
+#include <mqueue.h>
+#include <aio.h>
+int main(void){ struct kevent ev; (void)ev;
+  return (kqueue()<0)+(mq_open("/x",0)==(mqd_t)-1)+(aio_read(0)!=0); }
+EOF
+check "POSIX kqueue/mq/aio compiles+links" \
+  clang --target=armv5te-unknown-wince -fuse-ld=lld \
+  --sysroot="$WINCE_SYSROOT" "$WORK/posix-probe.c" \
+  -o "$WORK/posix-probe.exe"
 printf 'int main(void){return 0;}\n' > "$WORK/mwin32.c"
 check "clang -mwin32 -mthreads compiles+links" \
   clang --target=armv5te-unknown-wince -fuse-ld=lld \
