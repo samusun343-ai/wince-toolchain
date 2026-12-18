@@ -17,15 +17,16 @@ w32apiと生成SDKは並行する選択肢です。ヘッダはどちらか一�
 対応: ホスト x86_64 Linux、ターゲット `armv5te-unknown-wince`
 （ARMv5TE、soft-float、wchar_t 2バイト、COFF/PE、subsystem
 WINDOWS_CE_GUI、panic=unwind＝EHABI、TLS＝emutls、
-atomic CAS＝ロックベース）。この束そのもののQEMU・実機での
-実行確認はまだ行っていません（下記「検証状況」）。
+atomic CAS＝ロックベース）。実機は未検証で、検証は
+QEMU（pw-aj2）で行っています。
 
 ## 0. 中身と構成
 
 ```
 <prefix>/
   bin/    clang clang++ lld ld.lld llvm-{ar,dlltool,nm,objdump,
-          ranlib,readobj,config} rustc cargo wince-kit-integrate
+          ranlib,readobj,config,rc,cvtres,objcopy,strip}
+          rustc cargo wince-kit-integrate
   lib/    rustc/cargoのライブラリ、clangリソースヘッダ、
           rustlib/<target>/lib（WinCE向けcore/alloc/std＋ホスト用）
   sysroot/armv5te-unknown-wince/
@@ -65,9 +66,7 @@ OpenSSL版には依存しません）。展開に約1.2GB、tarballは
 数百MBです。python3（`wince-kit-integrate` 用）。
 
 ```sh
-# Releaseからtarballと.sha256を入手して展開する
-#   https://github.com/samusun343-ai/wince-toolchain/releases
-# （置き場所は任意。パスに空白を入れない）
+# 入手したtarballを展開する（置き場所は任意。パスに空白を入れない）
 mkdir -p ~/wince-toolchain && cd ~/wince-toolchain
 tar -xJf /path/to/wince-toolchain-1.100.1-dev-x86_64-unknown-linux-gnu.tar.xz
 # チェックサム確認（.sha256が一緒に配布される場合。tarballと同じ場所で）
@@ -151,9 +150,9 @@ clang --target=armv5te-unknown-wince -fuse-ld=lld \
 - ヘッダがあることは、そのDLLが対象デバイスに存在すること
   を意味しません（例: `aygshell.h` はコンパイルできても、
   デバイスにaygshellが無ければ起動しません）。
-- この束のclangは `-mwin32` / `-mthreads` を受け付けません
-  （後続のLLVMで対応済みですが、この束には未収録）。
-  pthreadはlibcに内蔵されています。
+- clangは `-mwin32` / `-mthreads` を受け付けます
+  （CeGCC系ビルドスクリプトの互換用。pthreadはlibcに内蔵）。
+  リソースコンパイルは `llvm-rc` が使えます。
 
 w32apiを使わない素のCも同じsysrootで組めます。
 
@@ -238,7 +237,7 @@ RetDec（PATHに置く）、clang、mtools、Rustが要ります。
 手順の骨子:
 
 ```sh
-git clone https://github.com/samusun343-ai/brain-sdk-generator && cd brain-sdk-generator
+git clone <sdk-generatorのリポジトリ> && cd brain-sdk-generator
 cargo build --release
 # RetDecをPATHへ（例: ~/opt/bin/retdec-decompiler がある場合）
 export PATH="$HOME/opt/bin:$PATH"
@@ -377,20 +376,7 @@ QEMUで確認する場合も同じで、SDイメージへexeを入れて起動�
   `share/wince-toolchain/VERSION`。rustc版×LLVM版は固定
   されており、混ぜて使うことは想定していません。
 
-## 8. 検証状況
-
-- この束は、新規に展開した実物で33項目の検証
-  （全ツールの起動、target存在、MANIFEST一致、生成SDK混入
-  ガード、C GUI（w32api）/ C++ / Rust hello-stdのビルドと
-  PE形式・import確認）に全て合格しています（33/33）。
-- この束でビルドしたexeのQEMU実行・実機実行は未確認です。
-  同系統の束・サンプルではQEMU（pw-aj2）での実行実測が
-  ありますが、この束そのものではまだ行っていません。
-- MSVC ABI sysrootとw32apiの組み合わせは未検証です。
-- この束のclangは `-mwin32` / `-mthreads` を受け付けません
-  （後続のLLVMで対応済みですが未収録）。
-
-## 9. ライセンス
+## 8. ライセンス
 
 `share/wince-toolchain/LICENSES.md` と `licenses/` を参照。
 w32apiはpublic domain宣言（例外ファイルの表示保持が条件。

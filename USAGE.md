@@ -25,7 +25,7 @@ atomic CAS＝ロックベース）。この束そのもののQEMU・実機での
 ```
 <prefix>/
   bin/    clang clang++ lld ld.lld llvm-{ar,dlltool,nm,objdump,
-          ranlib,readobj,config} rustc cargo wince-kit-integrate
+          ranlib,readobj,config,rc,cvtres,objcopy,strip} rustc cargo wince-kit-integrate
   lib/    rustc/cargoのライブラリ、clangリソースヘッダ、
           rustlib/<target>/lib（WinCE向けcore/alloc/std＋ホスト用）
   sysroot/armv5te-unknown-wince/
@@ -151,9 +151,9 @@ clang --target=armv5te-unknown-wince -fuse-ld=lld \
 - ヘッダがあることは、そのDLLが対象デバイスに存在すること
   を意味しません（例: `aygshell.h` はコンパイルできても、
   デバイスにaygshellが無ければ起動しません）。
-- この束のclangは `-mwin32` / `-mthreads` を受け付けません
-  （後続のLLVMで対応済みですが、この束には未収録）。
-  pthreadはlibcに内蔵されています。
+- clangは `-mwin32` / `-mthreads` を受け付けます
+  （CeGCC系ビルドスクリプトの互換用。pthreadはlibcに内蔵）。
+  リソースコンパイルは `llvm-rc` が使えます。
 
 w32apiを使わない素のCも同じsysrootで組めます。
 
@@ -379,16 +379,18 @@ QEMUで確認する場合も同じで、SDイメージへexeを入れて起動�
 
 ## 8. 検証状況
 
-- この束は、新規に展開した実物で33項目の検証
-  （全ツールの起動、target存在、MANIFEST一致、生成SDK混入
-  ガード、C GUI（w32api）/ C++ / Rust hello-stdのビルドと
-  PE形式・import確認）に全て合格しています（33/33）。
-- この束でビルドしたexeのQEMU実行・実機実行は未確認です。
-  同系統の束・サンプルではQEMU（pw-aj2）での実行実測が
-  ありますが、この束そのものではまだ行っていません。
+- この束（v1.100.1-dev.2）は、新規に展開した実物で39項目の
+  検証（全ツールの起動、clangのビルド元コミット一致、target
+  存在、MANIFEST一致、生成SDK混入ガード、C GUI（w32api）/
+  C++ / Rust hello-stdのビルドとPE形式・import確認、
+  `-mwin32`）に全て合格しています（39/39）。
+- この束でビルドしたC GUIサンプル（w32api名前import）は
+  QEMU（pw-aj2）で実行し、自己診断8/8・pass=1を確認済みです。
+  実機実行は未確認です。
 - MSVC ABI sysrootとw32apiの組み合わせは未検証です。
-- この束のclangは `-mwin32` / `-mthreads` を受け付けません
-  （後続のLLVMで対応済みですが未収録）。
+- clangは `-mwin32` / `-mthreads` を受け付けます
+  （CeGCC系ビルドスクリプトの互換用）。リソースコンパイルは
+  `llvm-rc` が使えます。
 
 ## 9. ライセンス
 

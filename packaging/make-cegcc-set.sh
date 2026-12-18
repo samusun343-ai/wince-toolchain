@@ -211,9 +211,9 @@ for req in include/windows.h include/commctrl.h include/winsock2.h \
 done
 
 # --- version pin + manifest -----------------------------------------
-W32API_REV="unknown"
-W32API_TREE="unknown"
-if git -C "$W32API" rev-parse HEAD >/dev/null 2>&1; then
+W32API_REV="${W32API_REV:-unknown}"
+W32API_TREE="${W32API_TREE:-unknown}"
+if [ "$W32API_REV" = unknown ] && git -C "$W32API" rev-parse HEAD >/dev/null 2>&1; then
   W32API_REV=$(git -C "$W32API" rev-parse HEAD)
   W32API_TREE=$(git -C "$W32API" rev-parse 'HEAD^{tree}')
 fi
@@ -234,6 +234,7 @@ rm -f "$SHARE/VERSION"
   echo "host: x86_64-unknown-linux-gnu"
   echo "input-bundle: $BUNDLE"
   echo "input-bundle-sha256: $BUNDLE_SHA"
+  if [ -n "${VERSION_EXTRA:-}" ]; then printf '%s\n' "$VERSION_EXTRA"; fi
   echo "packed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 } > "$SHARE/VERSION"
 cat "$SHARE/VERSION"

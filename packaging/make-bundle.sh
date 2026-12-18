@@ -96,6 +96,10 @@ copy_tree() {  # $1 src dir, $2 dst dir
 }
 copy_tree "$SRC/rust-stage1/bin" "$PREFIX/bin"
 copy_tree "$SRC/llvm-toolchain/bin" "$PREFIX/bin"
+# No compatibility tool aliases: the LLVM artifact also ships
+# arm-mingw32ce-* / arm-wince-mingw32ce-* names; the bundle keeps
+# only the plain tool names (clang, lld, llvm-*, rustc, cargo).
+rm -f "$PREFIX"/bin/*mingw32ce*
 copy_tree "$SRC/rust-stage1/lib" "$PREFIX/lib"
 copy_tree "$SRC/llvm-toolchain/lib" "$PREFIX/lib"
 for sys in "$SRC/llvm-toolchain"/armv5te-unknown-wince*; do
@@ -126,6 +130,7 @@ dedup() {  # $1 canonical, rest: names to hardlink to it if identical
 dedup clang clang++
 dedup lld ld.lld
 dedup llvm-ar llvm-dlltool llvm-ranlib
+dedup llvm-strip llvm-objcopy
 
 # --- strip host binaries (debug info dominates the size) ------------
 # WARNING: GNU strip rewrites in place, so stripping a hardlinked

@@ -7,7 +7,7 @@ C / C++ / RustのWinCE向けプログラムがそのまま組めます。
 中身は3つのWinCE対応フォークの組み合わせです。
 
 - **LLVM 23.1.7** — clang / clang++ / LLD / llvm-{ar,dlltool,nm,
-  objdump,ranlib,readobj,config}。WinCEターゲット
+  objdump,ranlib,readobj,config,rc,cvtres,objcopy,strip}。WinCEターゲット
   `armv5te-unknown-wince`（ARMv5TE、soft-float、wchar_t 2バイト、
   COFF/PE、subsystem WINDOWS_CE_GUI）と、sysroot
   （LLVM libc / libc++ / libc++abi / libunwind / crt。
@@ -158,16 +158,18 @@ w32apiと生成SDKは並行する選択肢です。どちらが正という
 
 ## 検証状況
 
-- この束は、新規に展開した実物で33項目の検証（全ツールの
-  起動、target存在、MANIFEST一致、生成SDK混入ガード、
-  C GUI（w32api）/ C++ / Rust hello-stdのビルドとPE形式・
-  import確認）に全て合格しています（33/33）。
-- **この束でビルドしたexeのQEMU実行・実機実行は未確認です。**
-  同系統の束・サンプルではQEMU（pw-aj2）での実行実測が
-  ありますが、この束そのものではまだ行っていません。
+- この束（v1.100.1-dev.2）は、新規に展開した実物で39項目の
+  検証（全ツールの起動、clangのビルド元コミット一致、target
+  存在、MANIFEST一致、生成SDK混入ガード、C GUI（w32api）/
+  C++ / Rust hello-stdのビルドとPE形式・import確認、
+  `-mwin32`）に全て合格しています（39/39）。
+- この束でビルドしたC GUIサンプル（w32api名前import）は
+  QEMU（pw-aj2）で実行し、自己診断8/8・pass=1を確認済みです。
+  **実機実行は未確認です。**
 - MSVC ABI sysrootとw32apiの組み合わせは未検証です。
-- この束のclangは `-mwin32` / `-mthreads` を受け付けません
-  （後続のLLVMで対応済みですが未収録）。
+- clangは `-mwin32` / `-mthreads` を受け付けます
+  （CeGCC系ビルドスクリプトの互換用）。リソースコンパイルは
+  `llvm-rc` が使えます。
 
 ## ソース
 

@@ -67,10 +67,21 @@ command -v clang >/dev/null && [ "$(command -v clang)" = "$PREFIX/bin/clang" ] \
 
 for tool in clang clang++ ld.lld llvm-ar llvm-nm \
             llvm-objdump llvm-ranlib llvm-readobj llvm-config \
-            rustc cargo; do
+            llvm-strip llvm-objcopy rustc cargo; do
   check "$tool --version" "$tool" --version
 done
 check "lld -flavor gnu --version" lld -flavor gnu --version
+check "llvm-rc present" test -x "$PREFIX/bin/llvm-rc"
+check "llvm-cvtres present" test -x "$PREFIX/bin/llvm-cvtres"
+if [ -n "${EXPECT_LLVM_SHA:-}" ]; then
+  check "clang built from $EXPECT_LLVM_SHA" sh -c \
+    "clang --version | head -1 | grep -q '$EXPECT_LLVM_SHA'"
+fi
+printf 'int main(void){return 0;}\n' > "$WORK/mwin32.c"
+check "clang -mwin32 -mthreads compiles+links" \
+  clang --target=armv5te-unknown-wince -fuse-ld=lld \
+  --sysroot="$WINCE_SYSROOT" -mwin32 -mthreads \
+  "$WORK/mwin32.c" -o "$WORK/mwin32.exe"
 # llvm-dlltool has no --version; prove it runs by generating a lib.
 printf 'LIBRARY X\nEXPORTS\nFoo\n' > "$WORK/x.def"
 check "llvm-dlltool generates import lib" \

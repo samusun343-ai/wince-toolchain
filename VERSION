@@ -1,12 +1,15 @@
 bundle: wince-toolchain-1.100.1-dev-x86_64-unknown-linux-gnu
 rustc: rustc 1.100.1-dev;binary: rustc;commit-hash: unknown;commit-date: unknown;host: x86_64-unknown-linux-gnu;release: 1.100.1-dev;LLVM version: 23.1.7;
 cargo: cargo 1.100.1-dev (3acc79c0c 2026-11-05)
-clang: clang version 23.1.7 (https://github.com/samusun343-ai/llvm-project f62ae7f2b7117280f142d1bd71ab82fe58c65ced)
-lld: LLD 23.1.7 (https://github.com/samusun343-ai/llvm-project f62ae7f2b7117280f142d1bd71ab82fe58c65ced) (compatible with GNU linkers)
-w32api: samusun343-ai/w32api fork (branch wip), checkout HEAD 296f006d716da46e78b2235d33e46aab3e72d2e5, tree db9b5e6d26c9f18027c7ac8d54e130b8b0ed316a
+clang: clang version 23.1.7 (https://github.com/samusun343-ai/llvm-project 17756fe7d0b52bf33e62a14eaff796681c0cced7)
+lld: LLD 23.1.7 (https://github.com/samusun343-ai/llvm-project 17756fe7d0b52bf33e62a14eaff796681c0cced7) (compatible with GNU linkers)
+w32api: samusun343-ai/w32api fork (branch wip), checkout HEAD c9011f7bf5a649ca003109bb8666e76f9543ee81, tree db9b5e6d26c9f18027c7ac8d54e130b8b0ed316a
 w32api-content: headers=256 def=59 import-libs=69 (sysroot/armv5te-unknown-wince/w32api)
 target: armv5te-unknown-wince (std included), sysroots: armv5te-unknown-wince + armv5te-unknown-wince-msvc
 host: x86_64-unknown-linux-gnu
-input-bundle: rust/packaging/work/dist/wince-rust-toolchain-1.100.1-dev-x86_64-unknown-linux-gnu.tar.xz
-input-bundle-sha256: 1168d253647e771a08ace474ca19927d2d9693f85b4f25413917c47921a5c61d
-packed: 2026-12-17T23:18:22Z
+input-bundle: rust/packaging/work/latest/bundle-out/wince-rust-toolchain-1.100.1-dev-x86_64-unknown-linux-gnu
+input-bundle-sha256: n/a (directory input)
+llvm: samusun343-ai/llvm-project wince-test 17756fe7d0b52bf33e62a14eaff796681c0cced7 (CI run 50104667889, artifact wince-toolchain)
+rust: samusun343-ai/rust wince 5149905e00faef348d7a59f3190256fefd2e2400 (CI run 49949150005, artifact rust-wince-toolchain; rustc built against llvm run 49947899209, bundled clang/lld/sysroot are the newer llvm above)
+w32api-note: tree identical to wip HEAD c9011f7bf5a6 (verified via API tree sha)
+packed: 2026-12-18T00:31:37Z
